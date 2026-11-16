@@ -262,6 +262,22 @@ body{font-family:'Heebo',sans-serif;background:var(--gray-50);color:var(--text);
 .ltc-option.ltc-correct .ltc-option-letter{background:#059669;color:#fff}
 .ltc-option.ltc-wrong{border-color:#dc2626;background:#fee2e2}
 .ltc-option.ltc-wrong .ltc-option-letter{background:#dc2626;color:#fff}
+
+/* ── LECTURE / CONVERSATION ──────────────────────────────── */
+.lc-context-box{background:#f0f7ff;border:1.5px solid #bfdbfe;border-radius:14px;padding:1rem 1.25rem;margin-bottom:1.25rem;direction:ltr;text-align:left;line-height:1.7}
+.lc-context-label{font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:#1a56db;margin-bottom:4px;direction:rtl;text-align:right}
+.lc-context-text{font-size:15px;color:#1e3a5f;font-style:italic}
+.lc-speaker-badge{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:600;padding:3px 10px;border-radius:999px;margin-bottom:1rem}
+.lc-speaker-single{background:#fef3c7;color:#78350f}
+.lc-speaker-conv{background:#ede9fe;color:#4c1d95}
+.lc-q-block{background:#fff;border:1px solid #e2e8f0;border-radius:14px;padding:1.25rem;margin-bottom:1rem}
+.lc-q-label{font-size:12px;font-weight:700;letter-spacing:0.5px;color:#94a3b8;margin-bottom:0.5rem;text-transform:uppercase}
+.lc-q-text{font-size:17px;color:#0f172a;line-height:1.65;margin-bottom:1rem;direction:ltr;text-align:left}
+.lc-clip-nav{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.lc-clip-dot{width:10px;height:10px;border-radius:50%;background:#e2e8f0;cursor:pointer;transition:all .15s;border:2px solid transparent}
+.lc-clip-dot.lc-current{background:#1a56db;border-color:#93c5fd;transform:scale(1.25)}
+.lc-clip-dot.lc-done-ok{background:#059669}
+.lc-clip-dot.lc-done-bad{background:#dc2626}
 </style>
 <script>
 (function(){
@@ -689,13 +705,13 @@ body{font-family:'Heebo',sans-serif;background:var(--gray-50);color:var(--text);
         <div style="font-size:15px;font-weight:600;margin-bottom:6px">Listening — Text Continuation</div>
         <div style="font-size:13px;color:var(--gray-600);line-height:1.6">השלמת משפט עם שמיעה · 4 קטעים קצרים לסט</div>
       </div>
-      <div class="exp-type-card coming-soon">
+      <div class="exp-type-card" onclick="showScreen('lecture-picker')">
         <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:0.75rem">
-          <span style="font-size:12px;font-weight:600;padding:3px 10px;background:#f1f5f9;color:#64748b;border-radius:999px">בקרוב</span>
+          <span style="font-size:12px;font-weight:600;padding:3px 10px;background:#eff6ff;color:#1d4ed8;border-radius:999px">2 סטים · 15 שאלות</span>
           <span style="font-size:22px">🎙️</span>
         </div>
         <div style="font-size:15px;font-weight:600;margin-bottom:6px">Lecture / Conversation</div>
-        <div style="font-size:13px;color:var(--gray-600);line-height:1.6">שאלות על קטע שמיעה ארוך · 5 שאלות</div>
+        <div style="font-size:13px;color:var(--gray-600);line-height:1.6">שאלות הבנה על קטע שמיעה · 1–2 שאלות לקטע</div>
       </div>
       <div class="exp-type-card coming-soon" style="grid-column:span 2">
         <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:0.75rem">
@@ -935,6 +951,67 @@ body{font-family:'Heebo',sans-serif;background:var(--gray-50);color:var(--text);
     <button onclick="stopLTCTimer();showScreen('listening-picker')" style="font-family:inherit;font-size:13px;background:transparent;border:0.5px solid rgba(255,255,255,0.3);color:rgba(255,255,255,0.8);padding:6px 14px;border-radius:999px;cursor:pointer">← חזרה לסטים</button>
   </header>
   <div style="max-width:680px;margin:0 auto;padding:2rem 1.5rem" id="ltc-exercise-body">
+  </div>
+</div>
+
+<!-- LECTURE / CONVERSATION — SET PICKER -->
+<div id="lecture-picker" class="screen">
+  <header class="home-header">
+    <div class="logo">Amir<span>NET</span> Pro</div>
+    <div style="display:flex;align-items:center;gap:12px">
+      <button onclick="signOut()" style="font-family:var(--font-sans);font-size:12px;background:transparent;border:1px solid rgba(255,255,255,0.25);color:rgba(255,255,255,0.6);padding:5px 12px;border-radius:999px;cursor:pointer;">יציאה</button>
+    </div>
+    <button onclick="showScreen('experimental-picker')" style="font-family:inherit;font-size:13px;background:transparent;border:0.5px solid rgba(255,255,255,0.3);color:rgba(255,255,255,0.8);padding:6px 14px;border-radius:999px;cursor:pointer">← חזרה</button>
+  </header>
+  <div style="max-width:700px;margin:0 auto;padding:3rem 2rem">
+    <div style="text-align:center;margin-bottom:2.5rem">
+      <div style="display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;padding:4px 12px;background:#eff6ff;color:#1d4ed8;border-radius:999px;margin-bottom:0.75rem">🧪 פרק ניסיוני · AMIRNET</div>
+      <div style="font-family:'DM Serif Display',serif;font-size:26px;color:var(--text);margin-bottom:1rem">Lecture / Conversation</div>
+      <div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:14px;padding:1.25rem 1.5rem;text-align:right;line-height:1.9;font-size:14.5px;color:#334155">
+        בכל קטע תשמע הרצאה (דובר אחד) או שיחה (שני דוברים) באנגלית — בין 30 ל-90 שניות.<br>
+        לאחר מכן תופיענה <strong>1–2 שאלות הבנה</strong>. בחר את התשובה הנכונה מתוך 4 אפשרויות.<br>
+        תוכל להאזין לכל קטע שוב לפי הצורך. <strong>אין קנס על שגיאה.</strong>
+      </div>
+      <a href="https://www.nite.org.il/other-tests/amirnet/practice-test/lecture-conversation-and-questions/" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;gap:6px;font-size:13px;color:#1a56db;text-decoration:none;padding:7px 16px;border:1px solid #bfdbfe;border-radius:999px;background:#eff6ff;transition:background .15s;margin-top:1.25rem" onmouseover="this.style.background='#dbeafe'" onmouseout="this.style.background='#eff6ff'">
+        🔗 ראה שאלות לדוגמה באתר מאל״ו הרשמי
+      </a>
+      <!-- Mode toggle -->
+      <div style="display:flex;align-items:center;justify-content:center;gap:4px;margin-top:1.5rem;background:#f1f5f9;border-radius:999px;padding:4px;width:fit-content;margin-left:auto;margin-right:auto">
+        <button id="lc-mode-free" onclick="setLCMode(false)" style="font-family:inherit;font-size:13px;padding:7px 20px;border:none;border-radius:999px;cursor:pointer;background:#1a56db;color:#fff;font-weight:700;transition:all .15s">תרגול חופשי</button>
+        <button id="lc-mode-sim"  onclick="setLCMode(true)"  style="font-family:inherit;font-size:13px;padding:7px 20px;border:none;border-radius:999px;cursor:pointer;background:transparent;color:#64748b;font-weight:500;transition:all .15s">🕐 סימולציה (10 דק׳)</button>
+      </div>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:2rem">
+      <div class="mode-card" onclick="startLCSet(0)" style="text-align:right;cursor:pointer">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:0.75rem">
+          <span style="font-size:12px;font-weight:700;padding:3px 10px;background:#e2e8f0;color:#475569;border-radius:999px">סט 1</span>
+          <span style="font-size:22px">🏛️</span>
+        </div>
+        <div style="font-size:15px;font-weight:500;margin-bottom:6px">Lectures: Science &amp; Society</div>
+        <div style="font-size:13px;color:var(--gray-600);line-height:1.6">5 קטעים · הרצאות · חינוך, היסטוריה, ביולוגיה, פסיכולוגיה, תרבות</div>
+      </div>
+      <div class="mode-card" onclick="startLCSet(1)" style="text-align:right;cursor:pointer">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:0.75rem">
+          <span style="font-size:12px;font-weight:700;padding:3px 10px;background:#e2e8f0;color:#475569;border-radius:999px">סט 2</span>
+          <span style="font-size:22px">💬</span>
+        </div>
+        <div style="font-size:15px;font-weight:500;margin-bottom:6px">Conversations: Ideas &amp; Places</div>
+        <div style="font-size:13px;color:var(--gray-600);line-height:1.6">5 קטעים · שיחות + הרצאות · מדע, נסיעות, אמנות, ספרות, היסטוריה</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- LECTURE / CONVERSATION — EXERCISE -->
+<div id="lecture-exercise" class="screen">
+  <header class="home-header">
+    <div class="logo">Amir<span>NET</span> Pro</div>
+    <div style="display:flex;align-items:center;gap:12px">
+      <button onclick="signOut()" style="font-family:var(--font-sans);font-size:12px;background:transparent;border:1px solid rgba(255,255,255,0.25);color:rgba(255,255,255,0.6);padding:5px 12px;border-radius:999px;cursor:pointer;">יציאה</button>
+    </div>
+    <button onclick="stopLCTimer();showScreen('lecture-picker')" style="font-family:inherit;font-size:13px;background:transparent;border:0.5px solid rgba(255,255,255,0.3);color:rgba(255,255,255,0.8);padding:6px 14px;border-radius:999px;cursor:pointer">← חזרה לסטים</button>
+  </header>
+  <div style="max-width:700px;margin:0 auto;padding:2rem 1.5rem" id="lc-exercise-body">
   </div>
 </div>
 
@@ -4068,13 +4145,14 @@ const MOCK_PASSAGE_BANK = [
   {synesthesia: mockPassageSynesthesia}
 ];
 // AMIRNET structure (6 sections): Completion(4), Completion(4), Reading(5), Restatement(3), Restatement(3), Completion(4).
+// Official NITE times: Sentence Completion = 4 min, Reading Comprehension = 15 min, Restatement = 6 min.
 const MOCK_SECTIONS = [
-  {id:1,type:'Sentence Completion',label:'השלמת משפטים',qCount:4,time:300},
-  {id:2,type:'Sentence Completion',label:'השלמת משפטים',qCount:4,time:300},
-  {id:3,type:'Reading Comprehension',label:'הבנת הנקרא',qCount:5,time:600},
-  {id:4,type:'Restatement',label:'ניסוח מחדש',qCount:3,time:240},
-  {id:5,type:'Restatement',label:'ניסוח מחדש',qCount:3,time:240},
-  {id:6,type:'Sentence Completion',label:'השלמת משפטים',qCount:4,time:300},
+  {id:1,type:'Sentence Completion',label:'השלמת משפטים',qCount:4,time:240},
+  {id:2,type:'Sentence Completion',label:'השלמת משפטים',qCount:4,time:240},
+  {id:3,type:'Reading Comprehension',label:'הבנת הנקרא',qCount:5,time:900},
+  {id:4,type:'Restatement',label:'ניסוח מחדש',qCount:3,time:360},
+  {id:5,type:'Restatement',label:'ניסוח מחדש',qCount:3,time:360},
+  {id:6,type:'Sentence Completion',label:'השלמת משפטים',qCount:4,time:240},
 ];
 const MOCK_SECTION_OVERRIDES = {
   0: MOCK_SECTIONS, 1: MOCK_SECTIONS, 2: MOCK_SECTIONS
@@ -6272,12 +6350,14 @@ async function showMyResults() {
     sb.from('word_formation_scores').select('*').eq('user_id', currentUser.id).order('completed_at', {ascending:false}),
     sb.from('grammar_scores').select('*').eq('user_id', currentUser.id).order('completed_at', {ascending:false}),
     sb.from('listening_scores').select('*').eq('user_id', currentUser.id).order('completed_at', {ascending:false}),
+    sb.from('lecture_scores').select('*').eq('user_id', currentUser.id).order('completed_at', {ascending:false}),
   ]);
 
   var rcList  = results[0].data || [];
   var wfList  = results[1].data || [];
   var gcList  = results[2].data || [];
   var ltcList = results[3].data || [];
+  var lcList  = results[4].data || [];
 
   function buildSection(list, title, emoji, labelFn) {
     if (!list.length) return '<div style="background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.08);border-radius:14px;padding:1.25rem 1.5rem;margin-bottom:1.25rem">'
@@ -6341,8 +6421,617 @@ async function showMyResults() {
     + buildSection(rcList,  'הבנת הנקרא (RC)',      '📖')
     + buildSection(wfList,  'Word Formation',         '📝')
     + buildSection(gcList,  'Grammar in Context',     '📐')
-    + buildSection(ltcList, 'Listening (LTC)',        '🎧');
+    + buildSection(ltcList, 'Listening (LTC)',        '🎧')
+    + buildSection(lcList,  'Lecture / Conversation', '🎙️');
 }
+
+// ═══════════════════════════════════════════════════════════════
+// LECTURE / CONVERSATION — DATA
+// NOTE FOR TEACHER: Replace each audioId string below with the
+// Google Drive FILE ID of your recorded audio clip.
+// How to get file ID: share the file publicly in Drive, then
+// copy the long ID from the sharing URL:
+// https://drive.google.com/file/d/XXXXXXXXXXXXXXX/view
+//                                 ^^^^^^^^^^^^^^^ ← this is the audioId
+// ═══════════════════════════════════════════════════════════════
+const lectureData = [
+  // ───── SET 1: Lectures ─────────────────────────────────────
+  {
+    title: 'Lectures: Science & Society',
+    titleHe: 'הרצאות: מדע וחברה',
+    emoji: '🏛️',
+    clips: [
+      {
+        audioId: 'ENTER_DRIVE_FILE_ID_SET1_CLIP1',
+        topic: 'Education — Steiner Schools',
+        context: 'In the following conversation, two students discuss a lecture they attended about an alternative approach to education.',
+        speakerType: 'conversation',
+        questions: [
+          {
+            text: 'What do the students say is the main principle behind Steiner schools?',
+            options: [
+              'Academic subjects are introduced to children as early as possible',
+              'The curriculum is adapted to match the child\'s stage of development',
+              'All students follow the same standardized national curriculum',
+              'Science and mathematics are given more time than other subjects'
+            ],
+            correctIndex: 1,
+            hebrew: 'הסטודנטים מסבירים שחינוך שטיינר מותאם לשלב ההתפתחות של כל ילד — לא מדובר בתוכנית לימודים קשיחה. לכן B היא הנכונה.'
+          }
+        ]
+      },
+      {
+        audioId: 'ENTER_DRIVE_FILE_ID_SET1_CLIP2',
+        topic: 'History — The U.S. Constitution',
+        context: 'In the following lecture, a professor discusses the historical background of the United States Constitution.',
+        speakerType: 'single',
+        questions: [
+          {
+            text: 'According to the professor, why was the system of checks and balances included in the Constitution?',
+            options: [
+              'To ensure the president could act quickly in times of crisis',
+              'To prevent any one branch of government from gaining too much power',
+              'To allow individual states to override federal legislation',
+              'To speed up the process of passing new laws'
+            ],
+            correctIndex: 1,
+            hebrew: 'הפרופסור מסביר שמנגנון האיזון ובלמים נועד למנוע ריכוז כוח יתר בידיו של ענף ממשל אחד. לכן B היא הנכונה.'
+          }
+        ]
+      },
+      {
+        audioId: 'ENTER_DRIVE_FILE_ID_SET1_CLIP3',
+        topic: 'Science — Animal Behavior: Jackals',
+        context: 'In the following lecture, a professor discusses the social behavior of jackals in the wild.',
+        speakerType: 'single',
+        questions: [
+          {
+            text: 'What is the main subject of the lecture?',
+            options: [
+              'The eating habits of large predators',
+              'How jackals cooperate in pairs to survive',
+              'Territorial conflict between different wolf species',
+              'Migration patterns of wild dogs'
+            ],
+            correctIndex: 1,
+            hebrew: 'הקטע כולו עוסק בהתנהגות שיתופית של תנים — כיצד הם מסתמכים על עבודת צוות להישרדות. לכן B היא הנכונה.'
+          },
+          {
+            text: 'According to the professor, what advantage do jackals gain by hunting together?',
+            options: [
+              'They are able to defend their territory against larger animals',
+              'They can communicate their location to other jackals over long distances',
+              'They are able to pursue prey that a single jackal could not catch alone',
+              'They reduce the risk of attracting the attention of larger predators'
+            ],
+            correctIndex: 2,
+            hebrew: 'הפרופסור מסביר שציד בזוגות מאפשר לתנים לרדוף אחר טרף גדול יותר מכפי שיכול לצוד תן יחידי. לכן C היא הנכונה.'
+          }
+        ]
+      },
+      {
+        audioId: 'ENTER_DRIVE_FILE_ID_SET1_CLIP4',
+        topic: 'Psychology — Jean Piaget',
+        context: 'In the following lecture, a professor explains the developmental theory of the Swiss psychologist Jean Piaget.',
+        speakerType: 'single',
+        questions: [
+          {
+            text: 'What is the main claim of Piaget\'s theory?',
+            options: [
+              'Children learn best through direct instruction from their teachers',
+              'Intellectual development occurs in a fixed, universal sequence of stages',
+              'Adults and children process information in essentially the same way',
+              'Language development is the foundation of all other cognitive abilities'
+            ],
+            correctIndex: 1,
+            hebrew: 'פיאז\'ה טען שהאינטליגנציה מתפתחת בשלבים קבועים ואוניברסליים שכל הילדים עוברים באותו סדר. לכן B היא הנכונה.'
+          },
+          {
+            text: 'According to the professor, how did Piaget conduct much of his research?',
+            options: [
+              'He analyzed large-scale surveys conducted in schools across Switzerland',
+              'He reviewed studies on child development published by other psychologists',
+              'He ran laboratory experiments comparing children and university students',
+              'He made careful observations of his own children as they developed'
+            ],
+            correctIndex: 3,
+            hebrew: 'הפרופסור מציין שפיאז\'ה ביצע את מחקרו המפורסם על ידי צפייה מדוקדקת בילדיו שלו. לכן D היא הנכונה.'
+          }
+        ]
+      },
+      {
+        audioId: 'ENTER_DRIVE_FILE_ID_SET1_CLIP5',
+        topic: 'Culture — Fordite',
+        context: 'In the following lecture, a professor describes an unusual material discovered in automobile factories.',
+        speakerType: 'single',
+        questions: [
+          {
+            text: 'According to the professor, why did Fordite begin to be used in jewelry?',
+            options: [
+              'It was cheaper and more durable than natural gemstones',
+              'The compressed layers of paint created colorful, one-of-a-kind patterns',
+              'Factory workers were required to find new uses for industrial waste',
+              'Automobile companies promoted it as a marketing strategy'
+            ],
+            correctIndex: 1,
+            hebrew: 'הפרופסור מסביר שפורדיט יוצר דוגמאות צבעוניות ייחודיות בשל שכבות הצבע הדחוסות — ולכן הפך לחומר אטרקטיבי לתכשיטים. לכן B היא הנכונה.'
+          }
+        ]
+      }
+    ]
+  },
+  // ───── SET 2: Conversations ─────────────────────────────────
+  {
+    title: 'Conversations: Ideas & Places',
+    titleHe: 'שיחות: רעיונות ומקומות',
+    emoji: '💬',
+    clips: [
+      {
+        audioId: 'ENTER_DRIVE_FILE_ID_SET2_CLIP1',
+        topic: 'Science — Lab Experiment Discussion',
+        context: 'In the following conversation, two students talk after running an experiment in a science lab.',
+        speakerType: 'conversation',
+        questions: [
+          {
+            text: 'What is the main problem the students are facing?',
+            options: [
+              'They were unable to find the correct experimental equipment',
+              'They are having difficulty understanding why their experiment failed',
+              'They cannot agree on which scientific method to follow',
+              'They are concerned that another group copied their results'
+            ],
+            correctIndex: 1,
+            hebrew: 'הסטודנטים מנסים להבין מדוע הניסוי שלהם לא עבד כמצופה — הם מתמודדים עם תוצאה בלתי צפויה. לכן B היא הנכונה.'
+          }
+        ]
+      },
+      {
+        audioId: 'ENTER_DRIVE_FILE_ID_SET2_CLIP2',
+        topic: 'Travel — New Haven, Connecticut',
+        context: 'In the following conversation, two friends discuss a recent trip one of them made to the United States.',
+        speakerType: 'conversation',
+        questions: [
+          {
+            text: 'Which city did the speaker visit during his trip?',
+            options: [
+              'Boston',
+              'Philadelphia',
+              'New Haven',
+              'Washington D.C.'
+            ],
+            correctIndex: 2,
+            hebrew: 'מוזכר במפורש שמקום הביקור היה New Haven — עיר בקונטיקט, ידועה באוניברסיטת ייל. לכן C היא הנכונה.'
+          },
+          {
+            text: 'What do the speakers say about the pizza in New Haven?',
+            options: [
+              'They found it similar to pizza they knew from home',
+              'It is considered by many to be the best pizza in the United States',
+              'They had expected it to be better than it actually was',
+              'The restaurant was too expensive so they did not go'
+            ],
+            correctIndex: 1,
+            hebrew: 'אחד המדברים מסביר שהפיצה של New Haven ידועה כמהטובות ביותר בארצות הברית. לכן B היא הנכונה.'
+          }
+        ]
+      },
+      {
+        audioId: 'ENTER_DRIVE_FILE_ID_SET2_CLIP3',
+        topic: 'Art History — Silver Museum Exhibit',
+        context: 'In the following conversation, a museum guide and a visitor discuss a special exhibit of silver objects.',
+        speakerType: 'conversation',
+        questions: [
+          {
+            text: 'What is the main topic of the conversation?',
+            options: [
+              'The history of jewelry design across different cultures',
+              'The process of melting and reshaping precious metals',
+              'A collection of silver objects on display at the museum',
+              'The price of silver compared to other precious metals'
+            ],
+            correctIndex: 2,
+            hebrew: 'השיחה כולה מתמקדת בתצוגה הספציפית של חפצי כסף במוזיאון. לכן C היא הנכונה.'
+          },
+          {
+            text: 'According to the guide, what makes the silver objects in the exhibit particularly special?',
+            options: [
+              'They were found during an archaeological excavation',
+              'They were made using techniques that are no longer practiced today',
+              'They were donated to the museum by members of a royal family',
+              'They are among the oldest silver objects ever discovered'
+            ],
+            correctIndex: 1,
+            hebrew: 'המדריך מסביר שהחפצים יוצרו בשיטות עתיקות שכבר אינן בשימוש כיום. לכן B היא הנכונה.'
+          }
+        ]
+      },
+      {
+        audioId: 'ENTER_DRIVE_FILE_ID_SET2_CLIP4',
+        topic: 'Literature — The Canterbury Tales',
+        context: 'In the following lecture, a professor introduces Geoffrey Chaucer\'s famous medieval work.',
+        speakerType: 'single',
+        questions: [
+          {
+            text: 'What does the professor say about the characters in The Canterbury Tales?',
+            options: [
+              'They are all members of the Church or the nobility',
+              'They were modeled on real historical figures from Chaucer\'s time',
+              'They represent a wide cross-section of medieval English society',
+              'They all share the common goal of reaching the city of London'
+            ],
+            correctIndex: 2,
+            hebrew: 'הפרופסור מדגיש שדמויות הסיפור מייצגות מגוון רחב של שכבות חברתיות באנגליה של ימי הביניים. לכן C היא הנכונה.'
+          },
+          {
+            text: 'According to the professor, what was unusual about Chaucer\'s decision to write in English?',
+            options: [
+              'Most educated people at the time preferred to read stories in French',
+              'Writing in English instead of Latin was considered a bold and unconventional choice',
+              'The English language had not yet developed a written form at that time',
+              'English was used only by common people and was rejected by scholars'
+            ],
+            correctIndex: 1,
+            hebrew: 'הפרופסור מציין שהחלטתו של צ\'וסר לכתוב באנגלית ולא בלטינית — שפת האינטלקטואלים — הייתה צעד חדשני ואמיץ. לכן B היא הנכונה.'
+          }
+        ]
+      },
+      {
+        audioId: 'ENTER_DRIVE_FILE_ID_SET2_CLIP5',
+        topic: 'History — The Creation of Time Zones',
+        context: 'In the following lecture, a professor explains the historical reasons behind the creation of international time zones.',
+        speakerType: 'single',
+        questions: [
+          {
+            text: 'According to the professor, what was the main reason time zones were introduced?',
+            options: [
+              'Scientists wanted to better understand the rotation of the Earth',
+              'Governments needed a system to coordinate international diplomacy',
+              'The expansion of railways made it necessary to standardize time across regions',
+              'Astronomers required a uniform system for recording celestial events'
+            ],
+            correctIndex: 2,
+            hebrew: 'הפרופסור מסביר שרשת מסילות הרכבת המתרחבת — שצריכה היה לתאם לוחות זמנים מדויקים — הייתה הסיבה המרכזית ליצירת אזורי הזמן. לכן C היא הנכונה.'
+          }
+        ]
+      }
+    ]
+  }
+];
+
+// ─── Lecture/Conversation state ────────────────────────────────
+var lcCurrentSet = 0;
+var lcClips = [];
+var lcCurrentClip = 0;
+// lcAnswers[clipIdx][qIdx] = { selected: -1, checked: false, correct: false }
+var lcAnswers = [];
+var lcScore = 0;
+var lcTotalQ = 0;
+var lcTimerMode = false;
+var lcTimerSeconds = 0;
+var lcTimerInterval = null;
+var LC_TIMER_TOTAL = 420; // 7 minutes (official NITE time for Lecture/Conversation)
+
+function startLCSet(setIdx) {
+  lcCurrentSet = setIdx;
+  var setData = lectureData[setIdx];
+  lcClips = setData.clips.map(function(clip) {
+    // Shuffle each question's options
+    var qs = clip.questions.map(function(q) {
+      var s = shuffleExerciseOptions(q.options, q.correctIndex);
+      return Object.assign({}, q, { options: s.opts, correctIndex: s.correct });
+    });
+    return Object.assign({}, clip, { questions: qs });
+  });
+  lcCurrentClip = 0;
+  lcAnswers = lcClips.map(function(clip) {
+    return clip.questions.map(function() {
+      return { selected: -1, checked: false, correct: false };
+    });
+  });
+  lcScore = 0;
+  lcTotalQ = lcClips.reduce(function(acc, c) { return acc + c.questions.length; }, 0);
+  showScreen('lecture-exercise');
+  if (lcTimerMode) { startLCTimer(); } else { stopLCTimer(); }
+  renderLCClip();
+}
+
+function renderLCClip() {
+  var clip = lcClips[lcCurrentClip];
+  var clAns = lcAnswers[lcCurrentClip];
+  var allChecked = clAns.every(function(a) { return a.checked; });
+  var allSelected = clAns.every(function(a) { return a.selected >= 0; });
+
+  // Clip dots navigation
+  var dotsHtml = '<div class="lc-clip-nav">';
+  for (var di = 0; di < lcClips.length; di++) {
+    var clAnsD = lcAnswers[di];
+    var dChecked = clAnsD.every(function(a) { return a.checked; });
+    var dOk = dChecked && clAnsD.every(function(a) { return a.correct; });
+    var dCls = 'lc-clip-dot';
+    if (di === lcCurrentClip) dCls += ' lc-current';
+    else if (dChecked) dCls += (dOk ? ' lc-done-ok' : ' lc-done-bad');
+    dotsHtml += '<span class="' + dCls + '" onclick="jumpLCClip(' + di + ')" title="קטע ' + (di+1) + '"></span>';
+  }
+  dotsHtml += '</div>';
+
+  // Timer pill
+  var timerPillHtml = '';
+  if (lcTimerMode) {
+    var tMin = Math.floor(lcTimerSeconds / 60);
+    var tSec = lcTimerSeconds % 60;
+    var tWarn = lcTimerSeconds <= 90;
+    timerPillHtml = '<span id="lc-timer-pill" style="font-size:13px;font-weight:700;padding:5px 14px;border-radius:999px;border:1.5px solid '
+      + (tWarn ? '#fca5a5' : '#bfdbfe') + ';background:' + (tWarn ? '#fee2e2' : '#eff6ff')
+      + ';color:' + (tWarn ? '#dc2626' : '#1a56db') + '">⏱ ' + tMin + ':' + (tSec < 10 ? '0' : '') + tSec + '</span>';
+  }
+
+  // Audio player (Drive iframe)
+  var audioPreviewUrl = 'https://drive.google.com/file/d/' + clip.audioId + '/preview';
+  var audioHtml =
+    '<div class="ltc-audio-wrap">'
+    + '<div style="position:relative;height:210px;overflow:hidden;border-radius:10px;background:#000">'
+    + '<iframe src="' + audioPreviewUrl + '" allow="autoplay" allowfullscreen style="position:absolute;top:0;left:0;width:100%;height:100%;border:none"></iframe>'
+    + '<div style="position:absolute;top:0;right:0;width:60px;height:50px;z-index:10;background:transparent;cursor:default"></div>'
+    + '</div>'
+    + '</div>';
+
+  // Context sentence
+  var spkBadge = clip.speakerType === 'conversation'
+    ? '<span class="lc-speaker-badge lc-speaker-conv">👥 שיחה — שני דוברים</span>'
+    : '<span class="lc-speaker-badge lc-speaker-single">🎓 הרצאה — דובר יחיד</span>';
+
+  var contextHtml =
+    '<div class="lc-context-box">'
+    + '<div class="lc-context-label">הקשר</div>'
+    + '<div class="lc-context-text">' + clip.context + '</div>'
+    + '</div>'
+    + spkBadge;
+
+  // Questions
+  var letters = ['A','B','C','D'];
+  var questionsHtml = '';
+  for (var qi = 0; qi < clip.questions.length; qi++) {
+    var q = clip.questions[qi];
+    var ans = clAns[qi];
+    var qLabel = clip.questions.length > 1 ? 'שאלה ' + (qi+1) : 'שאלה';
+
+    var optsHtml = '';
+    for (var oi = 0; oi < q.options.length; oi++) {
+      var cls = 'ltc-option';
+      var suffix = '';
+      if (ans.checked) {
+        if (oi === q.correctIndex) { cls += ' ltc-correct'; suffix = ' ✓'; }
+        else if (oi === ans.selected && ans.selected !== q.correctIndex) { cls += ' ltc-wrong'; suffix = ' ✗'; }
+      } else {
+        if (oi === ans.selected) cls += ' ltc-selected';
+      }
+      var disabled = ans.checked ? 'disabled' : '';
+      optsHtml += '<button class="' + cls + '" onclick="selectLCAnswer(' + qi + ',' + oi + ')" ' + disabled + '>'
+        + '<span class="ltc-option-letter">' + letters[oi] + '</span>'
+        + '<span>' + q.options[oi] + suffix + '</span>'
+        + '</button>';
+    }
+
+    var explainHtml = '';
+    if (ans.checked) {
+      var expCls = ans.correct ? 'correct-exp' : 'wrong-exp';
+      var expTitle = ans.correct
+        ? '✓ נכון!'
+        : '✗ לא נכון — התשובה הנכונה: <strong>' + letters[q.correctIndex] + '. ' + q.options[q.correctIndex] + '</strong>';
+      explainHtml =
+        '<div class="explain-card ' + expCls + '" style="margin-top:0.75rem">'
+        + '<div class="explain-title">' + expTitle + '</div>'
+        + '<div style="direction:rtl;text-align:right;font-size:14px;line-height:1.8;margin-top:8px;color:#334155">' + q.hebrew + '</div>'
+        + '</div>';
+    }
+
+    questionsHtml +=
+      '<div class="lc-q-block">'
+      + '<div class="lc-q-label">' + qLabel + '</div>'
+      + '<div class="lc-q-text">' + q.text + '</div>'
+      + optsHtml
+      + explainHtml
+      + '</div>';
+  }
+
+  // Action button
+  var actionBtn = '';
+  if (!allChecked) {
+    var canCheck = allSelected;
+    actionBtn = '<button id="lc-check-btn" class="wf-check-btn" onclick="checkLCClip()" style="margin-top:4px'
+      + (canCheck ? '' : ';opacity:0.45;cursor:not-allowed') + '"'
+      + (canCheck ? '' : ' disabled')
+      + '>'
+      + (canCheck ? 'בדוק תשובות ✓' : (clip.questions.length > 1 ? 'ענה על כל השאלות' : 'בחר תשובה תחילה'))
+      + '</button>';
+  } else {
+    var isLast = lcCurrentClip === lcClips.length - 1;
+    actionBtn = '<button class="next-btn" onclick="' + (isLast ? 'showLCResults()' : 'nextLCClip()') + '">'
+      + (isLast ? 'ראה תוצאות ←' : 'קטע הבא ←')
+      + '</button>';
+  }
+
+  var setNum = lcCurrentSet + 1;
+  document.getElementById('lc-exercise-body').innerHTML =
+    '<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:1.5rem;flex-wrap:wrap;gap:8px">'
+    + '<div style="font-size:14px;color:var(--gray-600)">סט ' + setNum + ' · קטע ' + (lcCurrentClip+1) + ' מתוך ' + lcClips.length + '</div>'
+    + timerPillHtml
+    + dotsHtml
+    + '</div>'
+    + '<div class="q-card" style="padding-bottom:0.5rem">'
+    + '<div class="q-number">🎙️ Lecture / Conversation · ' + clip.topic + '</div>'
+    + audioHtml
+    + '<div style="margin-top:1.25rem">'
+    + contextHtml
+    + questionsHtml
+    + '</div>'
+    + actionBtn
+    + '</div>';
+}
+
+function selectLCAnswer(qIdx, optIdx) {
+  var ans = lcAnswers[lcCurrentClip];
+  if (ans[qIdx].checked) return;
+  ans[qIdx].selected = optIdx;
+
+  // Update that question's option buttons without full re-render
+  var qBlocks = document.querySelectorAll('.lc-q-block');
+  if (!qBlocks[qIdx]) { renderLCClip(); return; }
+  var btns = qBlocks[qIdx].querySelectorAll('.ltc-option');
+  btns.forEach(function(btn, i) {
+    btn.classList.remove('ltc-selected');
+    if (i === optIdx) btn.classList.add('ltc-selected');
+  });
+
+  // Update check button state
+  var allSelected = ans.every(function(a) { return a.selected >= 0; });
+  var checkBtn = document.getElementById('lc-check-btn');
+  if (checkBtn && allSelected) {
+    checkBtn.disabled = false;
+    checkBtn.style.opacity = '';
+    checkBtn.style.cursor = '';
+    checkBtn.textContent = 'בדוק תשובות ✓';
+  }
+}
+
+function checkLCClip() {
+  var clip = lcClips[lcCurrentClip];
+  var clAns = lcAnswers[lcCurrentClip];
+  var allSelected = clAns.every(function(a) { return a.selected >= 0; });
+  if (!allSelected) return;
+
+  clAns.forEach(function(ans, qi) {
+    ans.checked = true;
+    ans.correct = (ans.selected === clip.questions[qi].correctIndex);
+    if (ans.correct) lcScore++;
+  });
+  renderLCClip();
+}
+
+function nextLCClip() {
+  if (lcCurrentClip < lcClips.length - 1) {
+    lcCurrentClip++;
+    renderLCClip();
+    document.getElementById('lc-exercise-body').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+}
+
+function jumpLCClip(i) {
+  lcCurrentClip = i;
+  renderLCClip();
+}
+
+function showLCResults() {
+  stopLCTimer();
+  var pct = Math.round((lcScore / lcTotalQ) * 100);
+  var setNum = lcCurrentSet + 1;
+  var emoji = pct >= 75 ? '🌟' : pct >= 50 ? '👍' : '💪';
+  var scoreColor = pct >= 75 ? '#059669' : pct >= 50 ? '#d97706' : '#dc2626';
+
+  if (currentUser) { saveLCScore(lcScore, lcTotalQ, setNum); }
+
+  var letters = ['A','B','C','D'];
+  var reviewHtml = '';
+  var qGlobal = 0;
+  lcClips.forEach(function(clip, ci) {
+    clip.questions.forEach(function(q, qi) {
+      var ans = lcAnswers[ci][qi];
+      var ok = ans.correct;
+      var bg = ok ? '#d1fae5' : '#fee2e2';
+      reviewHtml +=
+        '<div style="background:' + bg + ';border-radius:12px;padding:1rem 1.25rem;margin-bottom:12px">'
+        + '<div style="font-weight:600;margin-bottom:4px;direction:rtl;text-align:right">קטע ' + (ci+1) + (clip.questions.length > 1 ? ' · שאלה ' + (qi+1) : '') + ' · <span style="font-weight:400;direction:ltr;display:inline-block">' + clip.topic + '</span></div>'
+        + '<div style="font-size:14px;direction:ltr;margin-bottom:6px;color:#334155">' + (ok ? '✓' : '✗') + ' ' + q.text + '</div>'
+        + '<div style="font-size:13px;direction:ltr;margin-bottom:4px">תשובה נכונה: <strong>' + letters[q.correctIndex] + '. ' + q.options[q.correctIndex] + '</strong></div>'
+        + (!ok && ans.selected >= 0 ? '<div style="font-size:13px;color:#991b1b;direction:ltr">בחרת: ' + letters[ans.selected] + '. ' + q.options[ans.selected] + '</div>' : '')
+        + '<div style="font-size:13px;color:#475569;margin-top:8px;direction:rtl;text-align:right;border-top:1px solid rgba(0,0,0,0.07);padding-top:6px">' + q.hebrew + '</div>'
+        + '</div>';
+      qGlobal++;
+    });
+  });
+
+  document.getElementById('lc-exercise-body').innerHTML =
+    '<div style="text-align:center;padding:2rem 0">'
+    + '<div style="font-size:3.5rem;margin-bottom:0.5rem">' + emoji + '</div>'
+    + '<div style="font-family:\'DM Serif Display\',serif;font-size:26px;color:var(--text);margin-bottom:8px">Lecture / Conversation · סט ' + setNum + '</div>'
+    + '<div style="font-size:18px;color:var(--gray-600);margin-bottom:4px">' + lcScore + ' / ' + lcTotalQ + ' נכון</div>'
+    + '<div style="font-size:36px;font-weight:700;color:' + scoreColor + '">' + pct + '%</div>'
+    + '<div style="font-size:13px;color:var(--gray-500);margin-top:6px">פרקים ניסיוניים — בונוס לציון, ללא קנס על שגיאה</div>'
+    + '</div>'
+    + '<div style="margin-bottom:1.5rem">' + reviewHtml + '</div>'
+    + '<div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;padding-bottom:2rem">'
+    + '<button onclick="startLCSet(' + lcCurrentSet + ')" style="font-family:inherit;padding:12px 28px;border-radius:12px;border:none;background:#1a56db;color:#fff;font-size:15px;font-weight:600;cursor:pointer">נסה שוב</button>'
+    + '<button onclick="showScreen(\'lecture-picker\')" style="font-family:inherit;padding:12px 28px;border-radius:12px;border:1.5px solid var(--gray-300);background:#fff;color:var(--text);font-size:15px;cursor:pointer">חזרה לסטים</button>'
+    + '</div>';
+}
+
+async function saveLCScore(score, total, setNum) {
+  try {
+    var answers = [];
+    lcClips.forEach(function(clip, ci) {
+      clip.questions.forEach(function(q, qi) {
+        var ans = lcAnswers[ci][qi];
+        answers.push({
+          question_text: clip.topic + (clip.questions.length > 1 ? ' Q' + (qi+1) : ''),
+          options_json: q.options,
+          correct_answer: q.options[q.correctIndex],
+          student_answer: ans.selected >= 0 ? q.options[ans.selected] : '',
+          is_correct: !!(ans.correct)
+        });
+      });
+    });
+    await sb.from('lecture_scores').insert({
+      user_id: currentUser.id, set_number: setNum,
+      score: score, total_questions: total,
+      completed_at: new Date().toISOString(),
+      answers_json: JSON.stringify(answers)
+    });
+  } catch(e) { console.warn('LC score save failed:', e); }
+}
+
+// ─── LC Timer ────────────────────────────────────────────────
+function setLCMode(sim) {
+  lcTimerMode = sim;
+  var freeBtn = document.getElementById('lc-mode-free');
+  var simBtn  = document.getElementById('lc-mode-sim');
+  if (!freeBtn || !simBtn) return;
+  freeBtn.style.background  = sim ? 'transparent' : '#1a56db';
+  freeBtn.style.color       = sim ? '#64748b' : '#fff';
+  freeBtn.style.fontWeight  = sim ? '500' : '700';
+  simBtn.style.background   = sim ? '#1a56db' : 'transparent';
+  simBtn.style.color        = sim ? '#fff' : '#64748b';
+  simBtn.style.fontWeight   = sim ? '700' : '500';
+}
+
+function startLCTimer() {
+  stopLCTimer();
+  lcTimerSeconds = LC_TIMER_TOTAL;
+  lcTimerInterval = setInterval(function() {
+    lcTimerSeconds--;
+    updateLCTimerDisplay();
+    if (lcTimerSeconds <= 0) {
+      stopLCTimer();
+      showLCResults();
+    }
+  }, 1000);
+}
+
+function stopLCTimer() {
+  if (lcTimerInterval) { clearInterval(lcTimerInterval); lcTimerInterval = null; }
+}
+
+function updateLCTimerDisplay() {
+  var el = document.getElementById('lc-timer-pill');
+  if (!el) return;
+  var min  = Math.floor(lcTimerSeconds / 60);
+  var sec  = lcTimerSeconds % 60;
+  var warn = lcTimerSeconds <= 90;
+  el.textContent   = '⏱ ' + min + ':' + (sec < 10 ? '0' : '') + sec;
+  el.style.color       = warn ? '#dc2626' : '#1a56db';
+  el.style.borderColor = warn ? '#fca5a5' : '#bfdbfe';
+  el.style.background  = warn ? '#fee2e2' : '#eff6ff';
+}
+// ─────────────────────────────────────────────────────────────
 </script>
 
 <!-- Welcome Modal (first login only) -->
