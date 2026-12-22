@@ -988,7 +988,7 @@ body{font-family:'Heebo',sans-serif;background:var(--gray-50);color:var(--text);
           <span style="font-size:22px">🏛️</span>
         </div>
         <div style="font-size:15px;font-weight:500;margin-bottom:6px">Lectures: Science &amp; Society</div>
-        <div style="font-size:13px;color:var(--gray-600);line-height:1.6">5 קטעים · הרצאות · חינוך, היסטוריה, ביולוגיה, פסיכולוגיה, תרבות</div>
+        <div style="font-size:13px;color:var(--gray-600);line-height:1.6">5 קטעים · שיחה + הרצאות · גינה קהילתית, Dust Bowl, טרדיגרייד, אפקט הצופה, חיילי הטרקוטה</div>
       </div>
       <div class="mode-card" onclick="startLCSet(1)" style="text-align:right;cursor:pointer">
         <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:0.75rem">
@@ -996,7 +996,7 @@ body{font-family:'Heebo',sans-serif;background:var(--gray-50);color:var(--text);
           <span style="font-size:22px">💬</span>
         </div>
         <div style="font-size:15px;font-weight:500;margin-bottom:6px">Conversations: Ideas &amp; Places</div>
-        <div style="font-size:13px;color:var(--gray-600);line-height:1.6">5 קטעים · שיחות + הרצאות · מדע, נסיעות, אמנות, ספרות, היסטוריה</div>
+        <div style="font-size:13px;color:var(--gray-600);line-height:1.6">5 קטעים · 3 שיחות + 2 הרצאות · בקשת הארכה, טיול ביפן, תערוכת מדוזות, הייקו, אזורי זמן</div>
       </div>
     </div>
   </div>
@@ -6435,7 +6435,7 @@ async function showMyResults() {
 //                                 ^^^^^^^^^^^^^^^ ← this is the audioId
 // ═══════════════════════════════════════════════════════════════
 const lectureData = [
-  // ───── SET 1: Lectures ─────────────────────────────────────
+  // ───── SET 1 ─────────────────────────────────────
   {
     title: 'Lectures: Science & Society',
     titleHe: 'הרצאות: מדע וחברה',
@@ -6443,240 +6443,240 @@ const lectureData = [
     clips: [
       {
         audioId: 'ENTER_DRIVE_FILE_ID_SET1_CLIP1',
-        topic: 'Education — Steiner Schools',
-        context: 'In the following conversation, two students discuss a lecture they attended about an alternative approach to education.',
+        topic: 'Conversation — Campus Project',
+        context: 'In the following conversation, two students talk about a project they are planning at their university.',
         speakerType: 'conversation',
         questions: [
           {
-            text: 'What do the students say is the main principle behind Steiner schools?',
+            text: 'What problem do the speakers still need to solve before the garden can succeed?',
             options: [
-              'Academic subjects are introduced to children as early as possible',
-              'The curriculum is adapted to match the child\'s stage of development',
-              'All students follow the same standardized national curriculum',
-              'Science and mathematics are given more time than other subjects'
+              'They have not yet received permission to use the roof',
+              'They cannot afford the soil and the planters',
+              'Not enough students have offered to volunteer',
+              'Nobody will be around to water the plants in summer'
             ],
-            correctIndex: 1,
-            hebrew: 'הסטודנטים מסבירים שחינוך שטיינר מותאם לשלב ההתפתחות של כל ילד — לא מדובר בתוכנית לימודים קשיחה. לכן B היא הנכונה.'
+            correctIndex: 3,
+            hebrew: 'לנה ואומאר מספרים שהדיקן אישר את הגינה, מועצת הסטודנטים מימנה אדמה ועציצים, ויותר מארבעים סטודנטים נרשמו להתנדב. הבעיה שנותרה היא הקיץ: כולם עוזבים ביולי, וללא מישהו שישקה כל יום הגינה תתייבש. לכן D היא הנכונה.'
           }
         ]
       },
       {
-        audioId: 'ENTER_DRIVE_FILE_ID_SET1_CLIP2',
-        topic: 'History — The U.S. Constitution',
-        context: 'In the following lecture, a professor discusses the historical background of the United States Constitution.',
+        audioId: '1Spq9h71XNFAgGJetccbGhv5bCQcLv_mf',
+        topic: 'History — The 1930s',
+        context: 'In the following lecture, a professor talks about an environmental disaster in American history.',
         speakerType: 'single',
         questions: [
           {
-            text: 'According to the professor, why was the system of checks and balances included in the Constitution?',
+            text: 'According to the lecturer, what was the main cause of the dust storms?',
             options: [
-              'To ensure the president could act quickly in times of crisis',
-              'To prevent any one branch of government from gaining too much power',
-              'To allow individual states to override federal legislation',
-              'To speed up the process of passing new laws'
+              'Ash from volcanic eruptions in the western mountains',
+              'Smoke from the factories built near farming towns',
+              'The loss of the grass that held the soil in place',
+              'A sudden change in the direction of ocean winds'
             ],
-            correctIndex: 1,
-            hebrew: 'הפרופסור מסביר שמנגנון האיזון ובלמים נועד למנוע ריכוז כוח יתר בידיו של ענף ממשל אחד. לכן B היא הנכונה.'
+            correctIndex: 2,
+            hebrew: 'המרצה מסביר שהבצורת החמירה את המצב, אך הסיבה האמיתית הייתה שהחקלאים עקרו את עשב הערבה בעל השורשים העמוקים כדי לשתול חיטה. בלי העשב שהחזיק את האדמה במקומה, האדמה היבשה הפכה לאבק והרוחות נשאו אותה. לכן C היא הנכונה.'
           }
         ]
       },
       {
-        audioId: 'ENTER_DRIVE_FILE_ID_SET1_CLIP3',
-        topic: 'Science — Animal Behavior: Jackals',
-        context: 'In the following lecture, a professor discusses the social behavior of jackals in the wild.',
+        audioId: '134NBT199CK6jSujk7u6nhRpSeoX51oKo',
+        topic: 'Science — Animals',
+        context: 'In the following lecture, a lecturer describes an unusual animal.',
         speakerType: 'single',
         questions: [
           {
             text: 'What is the main subject of the lecture?',
             options: [
-              'The eating habits of large predators',
-              'How jackals cooperate in pairs to survive',
-              'Territorial conflict between different wolf species',
-              'Migration patterns of wild dogs'
+              'How scientists keep tiny animals alive in laboratories',
+              'How a tiny animal survives extreme conditions',
+              'Why moss grows in some of the driest places on Earth',
+              'How small animals protect themselves from predators'
             ],
             correctIndex: 1,
-            hebrew: 'הקטע כולו עוסק בהתנהגות שיתופית של תנים — כיצד הם מסתמכים על עבודת צוות להישרדות. לכן B היא הנכונה.'
+            hebrew: 'המרצה מתאר את הטרדיגרייד, יצור זעיר שמפורסם בעמידותו: הוא שורד קור קיצוני, חום גבוה ואפילו ואקום של החלל. הנושא המרכזי הוא איך חיה קטנה שורדת בתנאים קיצוניים. לכן B היא הנכונה.'
           },
           {
-            text: 'According to the professor, what advantage do jackals gain by hunting together?',
+            text: 'According to the lecturer, what does a tardigrade do when its surroundings dry out?',
             options: [
-              'They are able to defend their territory against larger animals',
-              'They can communicate their location to other jackals over long distances',
-              'They are able to pursue prey that a single jackal could not catch alone',
-              'They reduce the risk of attracting the attention of larger predators'
+              'It travels long distances in search of water',
+              'It lays eggs and then dies',
+              'It shrinks into a dry ball and waits for water',
+              'It digs deep underground to find fresh moisture'
             ],
             correctIndex: 2,
-            hebrew: 'הפרופסור מסביר שציד בזוגות מאפשר לתנים לרדוף אחר טרף גדול יותר מכפי שיכול לצוד תן יחידי. לכן C היא הנכונה.'
+            hebrew: 'המרצה מסביר שכשהסביבה מתייבשת, הטרדיגרייד מכווץ את רגליו, מתקפל לכדור יבש קטן ועוצר כמעט את כל תפקודי גופו. הוא יכול לחכות כך שנים עד שהמים חוזרים. לכן C היא הנכונה.'
           }
         ]
       },
       {
-        audioId: 'ENTER_DRIVE_FILE_ID_SET1_CLIP4',
-        topic: 'Psychology — Jean Piaget',
-        context: 'In the following lecture, a professor explains the developmental theory of the Swiss psychologist Jean Piaget.',
+        audioId: '1a3jcUhRwhffLarm1bvPbA1aDn_qeNHLK',
+        topic: 'Psychology — Social Behavior',
+        context: 'In the following lecture, a psychology lecturer describes a well-known experiment.',
         speakerType: 'single',
         questions: [
           {
-            text: 'What is the main claim of Piaget\'s theory?',
+            text: 'What is the bystander effect?',
             options: [
-              'Children learn best through direct instruction from their teachers',
-              'Intellectual development occurs in a fixed, universal sequence of stages',
-              'Adults and children process information in essentially the same way',
-              'Language development is the foundation of all other cognitive abilities'
+              'People are more willing to help when others are present',
+              'People help only those they already know well',
+              'People help less often when others are around',
+              'People avoid emergencies because they fear getting hurt'
             ],
-            correctIndex: 1,
-            hebrew: 'פיאז\'ה טען שהאינטליגנציה מתפתחת בשלבים קבועים ואוניברסליים שכל הילדים עוברים באותו סדר. לכן B היא הנכונה.'
+            correctIndex: 2,
+            hebrew: 'המרצה מגדיר את אפקט הצופה מהצד: ככל שיותר אנשים עדים לשעת חירום, כך פוחה הסיכוי שמישהו מהם יעזור. לכן C היא הנכונה.'
           },
           {
-            text: 'According to the professor, how did Piaget conduct much of his research?',
+            text: 'According to the lecturer, why do people in a group often fail to help?',
             options: [
-              'He analyzed large-scale surveys conducted in schools across Switzerland',
-              'He reviewed studies on child development published by other psychologists',
-              'He ran laboratory experiments comparing children and university students',
-              'He made careful observations of his own children as they developed'
+              'They do not notice that something is wrong',
+              'Each person assumes that someone else will act',
+              'They are afraid of getting into legal trouble',
+              'They care less about strangers than about friends'
             ],
-            correctIndex: 3,
-            hebrew: 'הפרופסור מציין שפיאז\'ה ביצע את מחקרו המפורסם על ידי צפייה מדוקדקת בילדיו שלו. לכן D היא הנכונה.'
+            correctIndex: 1,
+            hebrew: 'המרצה אומר במפורש שהאנשים כן שמו לב לבעיה ושהם לא אדישים. כל אחד מהם פשוט חושב שבוודאי מישהו אחר יעשה משהו, ולכן אף אחד לא פועל. לכן B היא הנכונה.'
           }
         ]
       },
       {
-        audioId: 'ENTER_DRIVE_FILE_ID_SET1_CLIP5',
-        topic: 'Culture — Fordite',
-        context: 'In the following lecture, a professor describes an unusual material discovered in automobile factories.',
+        audioId: '1IST8nJ94FBnZPz2QyEkq4Ul5lImp5ndq',
+        topic: 'History — Ancient China',
+        context: 'In the following lecture, a lecturer talks about an important archaeological discovery.',
         speakerType: 'single',
         questions: [
           {
-            text: 'According to the professor, why did Fordite begin to be used in jewelry?',
+            text: 'According to the lecturer, how was the Terracotta Army discovered?',
             options: [
-              'It was cheaper and more durable than natural gemstones',
-              'The compressed layers of paint created colorful, one-of-a-kind patterns',
-              'Factory workers were required to find new uses for industrial waste',
-              'Automobile companies promoted it as a marketing strategy'
+              'Archaeologists followed an ancient map to the site',
+              'Heavy rain washed the soil away from the statues',
+              'Workers building a highway uncovered a buried wall',
+              'Farmers digging a well found pieces of clay'
             ],
-            correctIndex: 1,
-            hebrew: 'הפרופסור מסביר שפורדיט יוצר דוגמאות צבעוניות ייחודיות בשל שכבות הצבע הדחוסות — ולכן הפך לחומר אטרקטיבי לתכשיטים. לכן B היא הנכונה.'
+            correctIndex: 3,
+            hebrew: 'המרצה מספר שבשנת 1974 חקלאים בצפון סין חפרו באר, ובמקום מים מצאו שברי חימר. רק אחר כך הגיעו הארכאולוגים וחשפו אלפי חיילי טרקוטה. לכן D היא הנכונה.'
           }
         ]
       }
     ]
   },
-  // ───── SET 2: Conversations ─────────────────────────────────
+  // ───── SET 2 ─────────────────────────────────────
   {
     title: 'Conversations: Ideas & Places',
-    titleHe: 'שיחות: רעיונות ומקומות',
+    titleHe: 'שיחות ורעיונות: אנשים ומקומות',
     emoji: '💬',
     clips: [
       {
         audioId: 'ENTER_DRIVE_FILE_ID_SET2_CLIP1',
-        topic: 'Science — Lab Experiment Discussion',
-        context: 'In the following conversation, two students talk after running an experiment in a science lab.',
+        topic: 'Conversation — At the University',
+        context: 'In the following conversation, a student speaks with her professor.',
         speakerType: 'conversation',
         questions: [
           {
-            text: 'What is the main problem the students are facing?',
+            text: 'Why does the student ask for more time?',
             options: [
-              'They were unable to find the correct experimental equipment',
-              'They are having difficulty understanding why their experiment failed',
-              'They cannot agree on which scientific method to follow',
-              'They are concerned that another group copied their results'
+              'She has too many other exams that week',
+              'She did not understand the topic of the paper',
+              'She lost most of her work when her computer broke',
+              'She has not finished reading all of the required books'
             ],
-            correctIndex: 1,
-            hebrew: 'הסטודנטים מנסים להבין מדוע הניסוי שלהם לא עבד כמצופה — הם מתמודדים עם תוצאה בלתי צפויה. לכן B היא הנכונה.'
+            correctIndex: 2,
+            hebrew: 'דנה מסבירה לפרופסור קליין שהמחשב שלה התקלקל ביום ראשון והיא איבדה כמעט הכול, כי לא שמרה את הטיוטה במקום נוסף. היא כבר סיימה את המחקר, ולכן היא מבקשת עוד ארבעה ימים. לכן C היא הנכונה.'
           }
         ]
       },
       {
         audioId: 'ENTER_DRIVE_FILE_ID_SET2_CLIP2',
-        topic: 'Travel — New Haven, Connecticut',
-        context: 'In the following conversation, two friends discuss a recent trip one of them made to the United States.',
+        topic: 'Conversation — A Trip Abroad',
+        context: 'In the following conversation, two friends talk about a recent trip.',
         speakerType: 'conversation',
         questions: [
           {
-            text: 'Which city did the speaker visit during his trip?',
+            text: 'Why did the man go to Kyoto in November?',
             options: [
-              'Boston',
-              'Philadelphia',
-              'New Haven',
-              'Washington D.C.'
+              'He wanted to see the autumn colors',
+              'He wanted to attend a traditional festival',
+              'He had been invited by a friend who lives there',
+              'He was attending a conference for his work'
             ],
-            correctIndex: 2,
-            hebrew: 'מוזכר במפורש שמקום הביקור היה New Haven — עיר בקונטיקט, ידועה באוניברסיטת ייל. לכן C היא הנכונה.'
+            correctIndex: 0,
+            hebrew: 'טום מספר שתמיד רצה לראות את קיוטו בנובמבר, כשעצי המייפל הופכים לאדומים בוהקים וכל גן מקדש נראה כאילו הוא בוער. לכן A היא הנכונה.'
           },
           {
-            text: 'What do the speakers say about the pizza in New Haven?',
+            text: 'How did the man get around the city?',
             options: [
-              'They found it similar to pizza they knew from home',
-              'It is considered by many to be the best pizza in the United States',
-              'They had expected it to be better than it actually was',
-              'The restaurant was too expensive so they did not go'
+              'He relied on the city buses for most of the week',
+              'He took taxis from one temple to the next',
+              'He walked everywhere, even to distant temples',
+              'He rented a bicycle to reach quieter streets'
             ],
-            correctIndex: 1,
-            hebrew: 'אחד המדברים מסביר שהפיצה של New Haven ידועה כמהטובות ביותר בארצות הברית. לכן B היא הנכונה.'
+            correctIndex: 3,
+            hebrew: 'טום מספר שהאוטובוסים היו עמוסים מדי והוא ויתר עליהם אחרי היום הראשון, ומוניות היו יקרות. הוא שכר אופניים, שאפשרו לו להגיע לרחובות שקטים כמעט בלי תיירים. לכן D היא הנכונה.'
           }
         ]
       },
       {
         audioId: 'ENTER_DRIVE_FILE_ID_SET2_CLIP3',
-        topic: 'Art History — Silver Museum Exhibit',
-        context: 'In the following conversation, a museum guide and a visitor discuss a special exhibit of silver objects.',
+        topic: 'Conversation — A Day Out',
+        context: 'In the following conversation, a visitor talks with a guide.',
         speakerType: 'conversation',
         questions: [
           {
             text: 'What is the main topic of the conversation?',
             options: [
-              'The history of jewelry design across different cultures',
-              'The process of melting and reshaping precious metals',
-              'A collection of silver objects on display at the museum',
-              'The price of silver compared to other precious metals'
+              'A new exhibit of jellyfish at the aquarium',
+              'How to treat a jellyfish sting at the beach',
+              'Why ocean temperatures are slowly rising',
+              'The feeding habits of sea turtles in captivity'
             ],
-            correctIndex: 2,
-            hebrew: 'השיחה כולה מתמקדת בתצוגה הספציפית של חפצי כסף במוזיאון. לכן C היא הנכונה.'
+            correctIndex: 0,
+            hebrew: 'קלייר, המדריכה באקווריום, מציגה לג׳ק את תערוכת המדוזות החדשה ומספרת על המינים השונים ועל הטנקים העגולים. לכן A היא הנכונה.'
           },
           {
-            text: 'According to the guide, what makes the silver objects in the exhibit particularly special?',
+            text: 'According to the guide, why are the jellyfish kept in round tanks?',
             options: [
-              'They were found during an archaeological excavation',
-              'They were made using techniques that are no longer practiced today',
-              'They were donated to the museum by members of a royal family',
-              'They are among the oldest silver objects ever discovered'
+              'The round shape gives visitors a clearer view',
+              'Corners would trap the animals and damage their soft bodies',
+              'The circular glass keeps the stinging species away from visitors',
+              'The shape keeps the water cooler in summer'
             ],
             correctIndex: 1,
-            hebrew: 'המדריך מסביר שהחפצים יוצרו בשיטות עתיקות שכבר אינן בשימוש כיום. לכן B היא הנכונה.'
+            hebrew: 'קלייר מסבירה שמדוזות הן שחיינים חלשים שנסחפים עם המים. בטנק עם פינות הן נדחפות אליהן וגופן הרך נפגע, ולכן משתמשים בטנקים עגולים עם זרם איטי. היא מדגישה שהעוקצים אינם הסיבה לצורה. לכן B היא הנכונה.'
           }
         ]
       },
       {
-        audioId: 'ENTER_DRIVE_FILE_ID_SET2_CLIP4',
-        topic: 'Literature — The Canterbury Tales',
-        context: 'In the following lecture, a professor introduces Geoffrey Chaucer\'s famous medieval work.',
+        audioId: '1ziFrq6gghjx2cigmvckkSArpt1c9nZx4',
+        topic: 'Literature — Poetry',
+        context: 'In the following lecture, a professor discusses a form of poetry.',
         speakerType: 'single',
         questions: [
           {
-            text: 'What does the professor say about the characters in The Canterbury Tales?',
+            text: 'According to the lecturer, what does a typical haiku describe?',
             options: [
-              'They are all members of the Church or the nobility',
-              'They were modeled on real historical figures from Chaucer\'s time',
-              'They represent a wide cross-section of medieval English society',
-              'They all share the common goal of reaching the city of London'
+              'Famous battles and other important historical events',
+              'The deep feelings between two people who are in love',
+              'The daily work of farmers and fishermen in villages',
+              'A single moment from nature, with a season word'
             ],
-            correctIndex: 2,
-            hebrew: 'הפרופסור מדגיש שדמויות הסיפור מייצגות מגוון רחב של שכבות חברתיות באנגליה של ימי הביניים. לכן C היא הנכונה.'
+            correctIndex: 3,
+            hebrew: 'המרצה מסביר שבהייקו יש מעט מקום להסברים, ולכן השיר מציג רגע בודד, בדרך כלל מהטבע, ובדרך כלל כולל מילה שמציינת את העונה, כמו פריחת הדובדבן לאביב. לכן D היא הנכונה.'
           },
           {
-            text: 'According to the professor, what was unusual about Chaucer\'s decision to write in English?',
+            text: 'What made Bashō important in the history of haiku?',
             options: [
-              'Most educated people at the time preferred to read stories in French',
-              'Writing in English instead of Latin was considered a bold and unconventional choice',
-              'The English language had not yet developed a written form at that time',
-              'English was used only by common people and was rejected by scholars'
+              'He invented the five-seven-five pattern of the poem',
+              'He turned a playful game into a serious art form',
+              'He was the first poet ever to write about nature',
+              'He translated Japanese poems for readers abroad'
             ],
             correctIndex: 1,
-            hebrew: 'הפרופסור מציין שהחלטתו של צ\'וסר לכתוב באנגלית ולא בלטינית — שפת האינטלקטואלים — הייתה צעד חדשני ואמיץ. לכן B היא הנכונה.'
+            hebrew: 'המרצה מסביר שלפני בשו ההייקו היה בעיקר משחק שנון מלא בדיחות ושעשועי לשון. בשו שמר על הקיצור אך הוסיף עומק ורגש שקט, ובזכותו ההייקו הפך לאמנות רצינית. לכן B היא הנכונה.'
           }
         ]
       },
       {
-        audioId: 'ENTER_DRIVE_FILE_ID_SET2_CLIP5',
+        audioId: '1b_HLx07cCUw-3upH8z-Lmx7pzmsyKhVt',
         topic: 'History — The Creation of Time Zones',
         context: 'In the following lecture, a professor explains the historical reasons behind the creation of international time zones.',
         speakerType: 'single',
@@ -6686,11 +6686,11 @@ const lectureData = [
             options: [
               'Scientists wanted to better understand the rotation of the Earth',
               'Governments needed a system to coordinate international diplomacy',
-              'The expansion of railways made it necessary to standardize time across regions',
+              'The growth of railways made it necessary to standardize time',
               'Astronomers required a uniform system for recording celestial events'
             ],
             correctIndex: 2,
-            hebrew: 'הפרופסור מסביר שרשת מסילות הרכבת המתרחבת — שצריכה היה לתאם לוחות זמנים מדויקים — הייתה הסיבה המרכזית ליצירת אזורי הזמן. לכן C היא הנכונה.'
+            hebrew: 'הפרופסור מסביר שרשת מסילות הרכבת המתרחבת, שנדרשה לתאם לוחות זמנים מדויקים, הייתה הסיבה המרכזית ליצירת אזורי הזמן. לכן C היא הנכונה.'
           }
         ]
       }
